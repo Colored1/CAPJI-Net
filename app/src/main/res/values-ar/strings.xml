@@ -267,10 +267,10 @@
     <string name="cap_site_block">حظر المواقع على كل الشبكة</string>
     <string name="site_block_unsupported">هذا المودم لا يقبل حظر المواقع من التطبيق. استخدم القائمة وصفحة المودم الظاهرتين في شاشة الحظر.</string>
     <string name="site_title">حظر المواقع والتطبيقات</string>
-    <string name="site_mode_router">الوضع الفعّال: حظر عبر DNS المودم</string>
-    <string name="site_mode_router_desc">يُكتب الحظر في المودم نفسه فيشمل كل جهاز يستخدمه كـ DNS. الأجهزة التي تستخدم DNS خاص بها أو Private DNS قد تتجاوزه.</string>
+    <string name="site_mode_router">الوضع الفعّال: حظر تلقائي على المودم</string>
+    <string name="site_mode_router_desc">يُنفَّذ الحظر داخل المودم ويُتحقق منه، فيشمل الشبكة كلها. الأجهزة التي تستخدم DNS خاصاً بها أو Private DNS قد تتجاوز الحظر المبني على DNS.</string>
     <string name="site_mode_guided">وضع الإرشاد (قائمة فقط)</string>
-    <string name="site_mode_guided_desc">فيرمور هذا المودم غير مدعوم بعد للحظر التلقائي. التطبيق لا يحظر شيئاً هنا: انسخ القائمة وأضفها في صفحة URL Filter / الرقابة الأبوية بالمودم.</string>
+    <string name="site_mode_guided_desc">لا توجد في صفحات إدارة هذا المودم قائمة لحظر المواقع، لذلك لم يُحظر شيء. انسخ القائمة وأضفها حيث يسمح مودمك.</string>
     <string name="site_copied">تم نسخ قائمة النطاقات</string>
     <string name="site_copy">نسخ القائمة</string>
     <string name="site_domain_hint">الموقع (مثال: example.com)</string>
@@ -278,4 +278,8 @@
     <string name="site_apps">التطبيقات</string>
     <string name="site_apps_note">يحظر النطاقات الرئيسية لكل تطبيق. التطبيقات التي تستخدم عناوين IP ثابتة أو DNS مشفّر قد تستمر بالعمل.</string>
     <string name="site_custom_list">المواقع المحظورة</string>
+    <string name="err_feature_missing">لا يبدو أن صفحات إدارة هذا المودم تحتوي هذه الميزة. استخدم القائمة وصفحة المودم المعروضتين.</string>
+    <string name="err_automation_failed">تعذّر تنفيذ التغيير على المودم تلقائياً.</string>
+    <string name="err_automation_unverified">قبل المودم النموذج لكن لم نستطع تأكيد التغيير. تحقق من صفحة المودم.</string>
+    <string name="note_automation">الميزات غير المتاحة مباشرة لهذا المودم تُنفَّذ عبر أتمتة صفحة الإدارة تلقائياً. يتحقق التطبيق من كل تغيير على الراوتر ويخبرك بصدق إن لم ينجح.</string>
 </resources>

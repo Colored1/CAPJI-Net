@@ -278,4 +278,8 @@
     <string name="site_apps">ऐप्स</string>
     <string name="site_apps_note">हर ऐप के मुख्य डोमेन ब्लॉक होते हैं। स्थिर IP या एन्क्रिप्टेड DNS वाले ऐप चलते रह सकते हैं।</string>
     <string name="site_custom_list">ब्लॉक की गई साइटें</string>
+    <string name="err_feature_missing">इस मॉडेम के पेजों में यह सुविधा नहीं दिखती।</string>
+    <string name="err_automation_failed">मॉडेम पर बदलाव अपने आप लागू नहीं हो सका।</string>
+    <string name="err_automation_unverified">मॉडेम ने फ़ॉर्म लिया पर बदलाव की पुष्टि नहीं हो सकी।</string>
+    <string name="note_automation">जो सुविधाएं मॉडेम सीधे नहीं देता, वे उसके एडमिन पेज की ऑटोमेशन से चलती हैं और पुष्टि की जाती है।</string>
 </resources>

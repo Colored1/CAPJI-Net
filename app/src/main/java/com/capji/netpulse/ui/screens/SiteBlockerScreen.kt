@@ -65,8 +65,9 @@ fun SiteBlockerScreen(modifier: Modifier = Modifier, onClose: () -> Unit) {
     val scope = rememberCoroutineScope()
     val conn = AppGraph.repo.connection.value as? ConnectionState.Connected
     val host = conn?.info?.gateway ?: conn?.profile?.host ?: ""
-    val driver = AppGraph.repo.currentDriver()
-    val enforced = driver != null && Capability.SITE_BLOCK in driver.capabilities
+    val canAutomate = conn != null && Capability.SITE_BLOCK in conn.info.capabilities
+    var guided by remember { mutableStateOf(false) }
+    val enforced = canAutomate && !guided
 
     var blocked by remember { mutableStateOf(SiteBlockStore.load(ctx, host)) }
     var input by remember { mutableStateOf("") }
@@ -77,10 +78,15 @@ fun SiteBlockerScreen(modifier: Modifier = Modifier, onClose: () -> Unit) {
         if (!enforced) { blocked = next; SiteBlockStore.save(ctx, host, next); return }
         scope.launch {
             busy = true
-            val r = driver!!.setDomainsBlocked(domains, on)
+            val r = AppGraph.repo.setDomainsBlocked(domains, on)
             busy = false
             r.onSuccess { blocked = next; SiteBlockStore.save(ctx, host, next) }
-                .onFailure { e -> AppGraph.toast((e as? UiTextException)?.text ?: UiText(raw = e.message ?: "error")) }
+                .onFailure { e ->
+                    val t = (e as? UiTextException)?.text ?: UiText(raw = e.message ?: "error")
+                    // only when the modem's menus really lack the feature do we switch to the copyable list
+                    if (t.id == R.string.err_feature_missing) { guided = true; blocked = next; SiteBlockStore.save(ctx, host, next) }
+                    AppGraph.toast(t)
+                }
         }
     }
 

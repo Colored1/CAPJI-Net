@@ -267,10 +267,10 @@
     <string name="cap_site_block">Network-wide website blocking</string>
     <string name="site_block_unsupported">This modem can\'t take website blocks from the app. Use the list + router page shown on the blocker screen.</string>
     <string name="site_title">Block sites &amp; apps</string>
-    <string name="site_mode_router">Active mode: router DNS block</string>
-    <string name="site_mode_router_desc">Blocks are written into the modem itself, so every device that uses it as DNS is affected. Devices using their own DNS / private DNS can bypass it.</string>
+    <string name="site_mode_router">Active mode: automatic block on the modem</string>
+    <string name="site_mode_router_desc">Blocks are applied inside the modem and confirmed on it, so they cover the whole network. Devices using their own DNS / private DNS may bypass DNS-based blocks.</string>
     <string name="site_mode_guided">Guided mode (list only)</string>
-    <string name="site_mode_guided_desc">This modem\'s firmware isn\'t supported for automatic website blocking yet. Nothing is blocked by the app: copy the list and add it in the modem\'s URL filter / parental control page.</string>
+    <string name="site_mode_guided_desc">This modem\'s admin pages have no website-filter menu, so nothing was blocked. Copy the list and add it wherever your modem allows.</string>
     <string name="site_copied">Domain list copied</string>
     <string name="site_copy">Copy list</string>
     <string name="site_domain_hint">Website (e.g. example.com)</string>
@@ -278,4 +278,8 @@
     <string name="site_apps">Apps</string>
     <string name="site_apps_note">Blocks each app\'s main domains. Apps that use fixed IPs or encrypted DNS may keep working.</string>
     <string name="site_custom_list">Blocked websites</string>
+    <string name="err_feature_missing">This modem\'s admin pages don\'t seem to have that feature. Use the list + router page shown below.</string>
+    <string name="err_automation_failed">Couldn\'t complete the change on the modem automatically.</string>
+    <string name="err_automation_unverified">The modem accepted the form but the change could not be confirmed. Check the modem page.</string>
+    <string name="note_automation">Features this modem doesn\'t expose directly run through automatic web-admin automation. The app confirms each change on the router and reports honestly if it couldn\'t.</string>
 </resources>

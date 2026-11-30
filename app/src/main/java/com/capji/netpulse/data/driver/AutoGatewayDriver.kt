@@ -2,6 +2,9 @@ package com.capji.netpulse.data.driver
 
 import com.capji.netpulse.AppGraph
 import com.capji.netpulse.R
+import com.capji.netpulse.data.automation.Fingerprint
+import com.capji.netpulse.data.automation.FirmwareFingerprint
+import com.capji.netpulse.data.automation.ProbeSignals
 import com.capji.netpulse.data.net.Diag
 import com.capji.netpulse.data.net.HttpSession
 import com.capji.netpulse.domain.driver.RouterDriver
@@ -55,36 +58,28 @@ class AutoGatewayDriver : RouterDriver {
             r
         }
 
-    /** Recognises the router brand without logging in. */
-    private var reached = false
-
+    /** Recognises the router brand without logging in (harmless GET probes + the pure [FirmwareFingerprint]). */
     private fun probe(host: String): RouterType? {
         reached = false
         val http = HttpSession()
         val root = runCatching { http.get("http://$host/") }.getOrNull() ?: return null
         reached = true
-        val page = (root.body + " " + root.headers.toString()).lowercase()
-        runCatching {
-            if (http.get("http://$host/api/webserver/SesTokInfo").body.contains("<SesInfo>", true)) return RouterType.HUAWEI_LTE
-        }
-        runCatching {
-            val h = http.get("http://$host/HNAP1/")
-            if (h.body.contains("HNAP", true) && h.code == 200) return RouterType.DLINK
-        }
-        if (page.contains("tenda") || page.contains("/login/auth")) return RouterType.TENDA
-        if (page.contains("frm_logintoken") || page.contains("zxhn") || page.contains("zte corporation")) return RouterType.ZTE
-        if (page.contains("tp-link") || page.contains("tplink") || page.contains("/userrpm/") || page.contains("luci") && page.contains("tp")) return RouterType.TPLINK
-        if (root.code == 401 && root.headers.toString().lowercase().contains("tp-link")) return RouterType.TPLINK
+        val ses = runCatching { http.get("http://$host/api/webserver/SesTokInfo") }.getOrNull()
+        val hnap = runCatching { http.get("http://$host/HNAP1/") }.getOrNull()
         val rand = runCatching { http.postForm("http://$host/asp/GetRandCount.asp", emptyMap()) }.getOrNull()
-        if (rand != null && rand.code == 200 && rand.body.trim().removePrefix("﻿").let { it.isNotEmpty() && it.length < 80 && !it.contains("<") }) return RouterType.HUAWEI_ONT
-        if (page.contains("huawei") || page.contains("hg8") || page.contains("echolife")) return RouterType.HUAWEI_ONT
-        if (page.contains("routeros") || page.contains("mikrotik")) {
-            // MikroTik Hotspot (voucher / card network) login page, not an admin interface
-            if (page.contains("hotspot") && (page.contains("name=\"username\"") || page.contains("chap"))) throw HotspotNetwork()
-            return RouterType.MIKROTIK
+        val fp = FirmwareFingerprint.identify(
+            ProbeSignals(
+                rootBody = root.body, rootHeaders = root.headers.toString(), rootCode = root.code,
+                hilinkSesInfo = ses?.body.orEmpty(),
+                hnapCode = hnap?.code ?: 0, hnapBody = hnap?.body.orEmpty(),
+                ontRandCode = rand?.code ?: 0, ontRandBody = rand?.body.orEmpty(),
+            ),
+        )
+        return when (fp) {
+            is Fingerprint.Family -> fp.type
+            Fingerprint.HotspotPortal -> throw HotspotNetwork()
+            Fingerprint.Unknown -> null
         }
-        if (page.contains("hotspot") && page.contains("name=\"username\"") && page.contains("name=\"password\"") && page.contains("dst")) throw HotspotNetwork()
-        return null
     }
 
     override fun observeDevices(): Flow<List<NetDevice>> = delegate?.observeDevices() ?: emptyFlow()

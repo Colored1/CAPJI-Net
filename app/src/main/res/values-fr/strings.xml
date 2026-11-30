@@ -278,4 +278,8 @@
     <string name="site_apps">Applications</string>
     <string name="site_apps_note">Bloque les domaines principaux de chaque appli. Celles qui utilisent des IP fixes ou un DNS chiffré peuvent continuer.</string>
     <string name="site_custom_list">Sites bloqués</string>
+    <string name="err_feature_missing">Les pages d\'administration de ce modem semblent ne pas avoir cette fonction.</string>
+    <string name="err_automation_failed">Impossible d\'appliquer le changement automatiquement sur le modem.</string>
+    <string name="err_automation_unverified">Le modem a accepté le formulaire mais le changement n\'a pas pu être confirmé.</string>
+    <string name="note_automation">Les fonctions non exposées par ce modem passent par l\'automatisation de sa page d\'administration, avec vérification.</string>
 </resources>

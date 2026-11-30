@@ -278,4 +278,8 @@
     <string name="site_apps">Aplicaciones</string>
     <string name="site_apps_note">Bloquea los dominios principales de cada app. Las que usan IP fijas o DNS cifrado pueden seguir funcionando.</string>
     <string name="site_custom_list">Sitios bloqueados</string>
+    <string name="err_feature_missing">Las páginas de este módem no parecen tener esa función.</string>
+    <string name="err_automation_failed">No se pudo aplicar el cambio automáticamente en el módem.</string>
+    <string name="err_automation_unverified">El módem aceptó el formulario pero no se pudo confirmar el cambio.</string>
+    <string name="note_automation">Las funciones no expuestas por este módem usan automatización de su página de administración, con verificación.</string>
 </resources>
