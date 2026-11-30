@@ -58,8 +58,11 @@ jobs:
           target: google_apis
           disable-animations: true
           script: |
+            adb logcat -c
             gradle :app:connectedDebugAndroidTest --stacktrace || echo "TESTFAIL" > /tmp/testfail
-            mkdir -p shots && adb exec-out run-as com.capji.netpulse ls >/dev/null 2>&1 || true
+            mkdir -p shots
+            adb logcat -d -v time > shots/logcat.txt || true
+            grep -E 'FATAL EXCEPTION|AndroidRuntime|capji' -A12 shots/logcat.txt | head -80 || true && adb exec-out run-as com.capji.netpulse ls >/dev/null 2>&1 || true
             adb pull /sdcard/Android/data/com.capji.netpulse/files shots || true
             adb exec-out screencap -p > shots/final.png || true
             test ! -f /tmp/testfail
