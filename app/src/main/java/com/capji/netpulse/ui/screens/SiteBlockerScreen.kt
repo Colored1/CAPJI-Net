@@ -59,7 +59,7 @@ private fun appName(a: BlockApp) = when (a) {
 }
 
 @Composable
-fun SiteBlockerScreen(onClose: () -> Unit, modifier: Modifier = Modifier) {
+fun SiteBlockerScreen(modifier: Modifier = Modifier, onClose: () -> Unit) {
     BackHandler(onBack = onClose)
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
