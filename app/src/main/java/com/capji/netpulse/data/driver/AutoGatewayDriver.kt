@@ -58,6 +58,8 @@ class AutoGatewayDriver : RouterDriver {
             r
         }
 
+    private var reached = false
+
     /** Recognises the router brand without logging in (harmless GET probes + the pure [FirmwareFingerprint]). */
     private fun probe(host: String): RouterType? {
         reached = false
