@@ -86,6 +86,12 @@ fun RouterScreen(conn: ConnectionState.Connected, onDisconnect: () -> Unit, modi
         }
 
         Stagger(3) {
+            androidx.compose.material3.Button(onClick = { com.capji.netpulse.AppGraph.siteBlockerOpen.value = true }, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.site_title))
+            }
+        }
+
+        Stagger(3) {
             val ctx = androidx.compose.ui.platform.LocalContext.current
             OutlinedButton(
                 onClick = {

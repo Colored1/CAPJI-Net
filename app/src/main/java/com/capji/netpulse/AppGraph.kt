@@ -31,6 +31,7 @@ object AppGraph {
     private lateinit var appContext: Context
     val context: Context get() = appContext
     val hotspotOpen = MutableStateFlow(false)
+    val siteBlockerOpen = MutableStateFlow(false)
     /** tab requested by a notification / deep link (HOME, DEVICES, SPEED, ROUTER, SETTINGS, HOTSPOT) */
     val requestedTab = MutableStateFlow<String?>(null)
     val assist = MutableStateFlow<com.capji.netpulse.ui.screens.AssistRequest?>(null)

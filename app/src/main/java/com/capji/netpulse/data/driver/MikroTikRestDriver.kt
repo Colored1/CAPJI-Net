@@ -43,7 +43,7 @@ class MikroTikRestDriver(
         .build(),
 ) : RouterDriver {
 
-    override val capabilities = setOf(Capability.BLOCK, Capability.SPEED_LIMIT, Capability.PAUSE)
+    override val capabilities = setOf(Capability.BLOCK, Capability.SPEED_LIMIT, Capability.PAUSE, Capability.SITE_BLOCK)
     private val pauses = java.util.concurrent.ConcurrentHashMap<String, Long>()
     override val events: Flow<UiText> = emptyFlow()
 
@@ -59,6 +59,34 @@ class MikroTikRestDriver(
             val text = r.body?.string().orEmpty()
             check(r.isSuccessful) { "HTTP ${r.code}: ${text.take(120)}" }
             text
+        }
+    }
+
+    /**
+     * Website blocking through the router's own DNS: /ip/dns/static entries (address 0.0.0.0) and
+     * allow-remote-requests, so every client that uses the router as DNS server is blocked.
+     * Clients that use their own DNS / DNS-over-HTTPS can bypass this; that is a DNS limitation, not an app one.
+     */
+    override suspend fun setDomainsBlocked(domains: Set<String>, blocked: Boolean): Result<Unit> = withContext(Dispatchers.IO) {
+        runCatching {
+            val existing = array("/ip/dns/static?comment=${com.capji.netpulse.domain.block.SiteBlocker.COMMENT}")
+            val byName = (0 until existing.length()).associate { existing.getJSONObject(it).optString("name") to existing.getJSONObject(it).optString(".id") }
+            if (blocked) {
+                runCatching { call("PATCH", "/ip/dns", JSONObject().put("allow-remote-requests", "true")) }
+                for (d in domains) {
+                    if (d in byName) continue
+                    val entry = com.capji.netpulse.domain.block.SiteBlocker.mikrotikEntry(d)
+                    runCatching { call("PUT", "/ip/dns/static", JSONObject(entry)) }.recoverCatching {
+                        // older RouterOS without match-subdomain: plain exact-name entry
+                        call("PUT", "/ip/dns/static", JSONObject(com.capji.netpulse.domain.block.SiteBlocker.mikrotikEntry(d, matchSubdomain = false)))
+                    }.getOrThrow()
+                }
+                runCatching { call("POST", "/ip/dns/cache/flush", JSONObject()) }
+            } else {
+                for (d in domains) byName[d]?.let { call("DELETE", "/ip/dns/static/$it") }
+                runCatching { call("POST", "/ip/dns/cache/flush", JSONObject()) }
+            }
+            Unit
         }
     }
 

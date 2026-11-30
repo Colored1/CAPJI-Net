@@ -127,7 +127,7 @@
     <string name="try_demo">جرّب الراوتر التجريبي (دون أي جهاز)</string>
     <string name="how_title">كيف يتواصل التطبيق مع الراوتر</string>
     <string name="how_body">هاتفك يتحكم فقط بما يتيحه الراوتر نفسه (REST API أو ubus أو جلسة الويب). يستطيع أندرويد اكتشاف الأجهزة في الشبكة المحلية لكنه لا يستطيع حظر الأجهزة الأخرى أو إبطاءها بمفرده - الراوتر هو الذي ينفّذ القواعد.</string>
-    <string name="err_wrong_credentials">اسم المستخدم أو كلمة المرور غير صحيحة</string>
+    <string name="err_wrong_credentials">كلمة المرور غير صحيحة</string>
     <string name="mock_note1">راوتر تجريبي: كل الأرقام محاكاة (الاستهلاك أسرع بنحو 10 أضعاف لتمتلئ الحصص بسرعة).</string>
     <string name="mock_note2">على الراوترات الحقيقية التي لا تدعم الحصص، يحسب التطبيق الاستهلاك ولا يفرض الحد إلا أثناء عمله.</string>
     <string name="mock_note3">الأجهزة ذات عناوين MAC الخاصة (العشوائية) قد تظهر كأجهزة جديدة وتتجاوز القواعد المبنية على MAC.</string>
@@ -196,7 +196,7 @@
     <string name="note_zte_monitor">ZTE: تُقرأ الأجهزة وحزم الواي فاي من الراوتر. الحظر غير متاح عبر صفحة ثابتة في ZTE - استخدم زر فتح صفحة الراوتر، وأرسل تشخيص الراوتر ليُضاف لموديلك.</string>
     <string name="note_scan_only">تُعرض الأجهزة التي وُجدت بفحص شبكة الواي فاي. للحظر يحتاج التطبيق دخول مدير راوتر من ماركة مدعومة.</string>
     <string name="note_no_mac">أندرويد يخفي عناوين MAC عن التطبيقات، لذا قد تظهر الأجهزة المفحوصة بعنوان IP.</string>
-    <string name="err_unreachable">لا يمكن الوصول إلى الراوتر على %1$s. تأكد أنك متصل بواي فاي الراوتر وأن العنوان صحيح.</string>
+    <string name="err_unreachable">هذه الشبكة غير موجودة أو المودم غير متاح</string>
     <string name="err_firmware">صفحة دخول غير معروفة: هذا النظام غير مدعوم في مشغّل %1$s. انسخ تشخيص الراوتر من الإعدادات وأرسله لإضافته.</string>
     <string name="err_login_locked">قفل الراوتر الدخول بعد محاولات كثيرة. انتظر دقائق (أو أعد تشغيل الراوتر) ثم أعد المحاولة.</string>
     <string name="err_router_code">أجاب الراوتر برمز خطأ %1$s</string>
@@ -262,4 +262,20 @@
     <string name="maint_title">التطبيق تحت الصيانة</string>
     <string name="maint_default">نقوم بتحسين كابجي نت حالياً. يرجى المحاولة مرة أخرى بعد قليل.</string>
     <string name="maint_retry">إعادة المحاولة</string>
+    <string name="err_hotspot_network">هذا الإصدار مخصص للمودمات والراوترات؛ دعم شبكات الكروت قادم في التحديث القادم</string>
+    <string name="login_custom_user">استخدام اسم مستخدم آخر (الافتراضي: admin)</string>
+    <string name="cap_site_block">حظر المواقع على كل الشبكة</string>
+    <string name="site_block_unsupported">هذا المودم لا يقبل حظر المواقع من التطبيق. استخدم القائمة وصفحة المودم الظاهرتين في شاشة الحظر.</string>
+    <string name="site_title">حظر المواقع والتطبيقات</string>
+    <string name="site_mode_router">الوضع الفعّال: حظر عبر DNS المودم</string>
+    <string name="site_mode_router_desc">يُكتب الحظر في المودم نفسه فيشمل كل جهاز يستخدمه كـ DNS. الأجهزة التي تستخدم DNS خاص بها أو Private DNS قد تتجاوزه.</string>
+    <string name="site_mode_guided">وضع الإرشاد (قائمة فقط)</string>
+    <string name="site_mode_guided_desc">فيرمور هذا المودم غير مدعوم بعد للحظر التلقائي. التطبيق لا يحظر شيئاً هنا: انسخ القائمة وأضفها في صفحة URL Filter / الرقابة الأبوية بالمودم.</string>
+    <string name="site_copied">تم نسخ قائمة النطاقات</string>
+    <string name="site_copy">نسخ القائمة</string>
+    <string name="site_domain_hint">الموقع (مثال: example.com)</string>
+    <string name="site_block_btn">حظر من الشبكة</string>
+    <string name="site_apps">التطبيقات</string>
+    <string name="site_apps_note">يحظر النطاقات الرئيسية لكل تطبيق. التطبيقات التي تستخدم عناوين IP ثابتة أو DNS مشفّر قد تستمر بالعمل.</string>
+    <string name="site_custom_list">المواقع المحظورة</string>
 </resources>

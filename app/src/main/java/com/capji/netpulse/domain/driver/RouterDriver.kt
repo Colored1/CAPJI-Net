@@ -37,5 +37,12 @@ interface RouterDriver {
     /** minutes = 0 resumes immediately. */
     suspend fun pause(mac: String, minutes: Int): Result<Unit>
 
+    /**
+     * Network-wide website blocking (router-side DNS/URL filter). Only drivers with [Capability.SITE_BLOCK] implement it;
+     * the others report a clear error and the UI offers the guided manual path instead.
+     */
+    suspend fun setDomainsBlocked(domains: Set<String>, blocked: Boolean): Result<Unit> =
+        Result.failure(com.capji.netpulse.domain.model.UiTextException(com.capji.netpulse.domain.model.UiText(com.capji.netpulse.R.string.site_block_unsupported)))
+
     fun disconnect()
 }

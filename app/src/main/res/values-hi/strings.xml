@@ -127,7 +127,7 @@
     <string name="try_demo">डेमो राउटर आज़माएं (कोई हार्डवेयर नहीं चाहिए)</string>
     <string name="how_title">CAPJI Net आपके राउटर से कैसे बात करता है</string>
     <string name="how_body">आपका फोन सिर्फ वही नियंत्रित करता है जो राउटर खुद उपलब्ध कराता है (REST API / ubus / वेब सेशन)। Android लोकल नेटवर्क के डिवाइस खोज सकता है, पर अकेले दूसरे डिवाइस को ब्लॉक या धीमा नहीं कर सकता - नियम राउटर ही लागू करता है।</string>
-    <string name="err_wrong_credentials">यूज़रनेम या पासवर्ड गलत है</string>
+    <string name="err_wrong_credentials">पासवर्ड गलत है</string>
     <string name="mock_note1">डेमो राउटर: सभी आंकड़े सिमुलेटेड हैं (कोटा जल्दी भरने के लिए उपयोग ~10 गुना तेज़ है)।</string>
     <string name="mock_note2">जिन असली राउटर में कोटा सपोर्ट नहीं है, वहां CAPJI Net गिनती करता है और सीमा सिर्फ ऐप चलने के दौरान लागू होती है।</string>
     <string name="mock_note3">प्राइवेट (रैंडम) MAC वाले डिवाइस नए डिवाइस की तरह दिख सकते हैं और MAC-आधारित नियमों से बच सकते हैं।</string>
@@ -196,7 +196,7 @@
     <string name="note_zte_monitor">ZTE: डिवाइस और बैंड राउटर से पढ़े जाते हैं। ZTE पर ब्लॉकिंग का स्थिर पेज नहीं है - राउटर पेज बटन इस्तेमाल करें और डायग्नोस्टिक भेजें।</string>
     <string name="note_scan_only">Wi-Fi स्कैन से मिले डिवाइस दिख रहे हैं। ब्लॉक करने के लिए समर्थित ब्रांड के राउटर का एडमिन लॉगिन चाहिए।</string>
     <string name="note_no_mac">Android ऐप्स से MAC पते छिपाता है, इसलिए स्कैन किए डिवाइस IP से दिख सकते हैं।</string>
-    <string name="err_unreachable">%1$s पर राउटर तक नहीं पहुंच पा रहे। Wi-Fi और पता जांचें।</string>
+    <string name="err_unreachable">यह नेटवर्क मौजूद नहीं है या मॉडेम उपलब्ध नहीं है</string>
     <string name="err_firmware">अज्ञात लॉगिन पेज: यह फर्मवेयर %1$s ड्राइवर में समर्थित नहीं। सेटिंग्स से डायग्नोस्टिक कॉपी करके भेजें।</string>
     <string name="err_login_locked">बहुत कोशिशों के बाद राउटर ने लॉगिन लॉक कर दिया। कुछ मिनट रुकें (या राउटर रीस्टार्ट करें)।</string>
     <string name="err_router_code">राउटर ने एरर कोड %1$s दिया</string>
@@ -262,4 +262,20 @@
     <string name="maint_title">रखरखाव जारी है</string>
     <string name="maint_default">हम CAPJI Net को बेहतर बना रहे हैं। कृपया थोड़ी देर बाद पुनः प्रयास करें।</string>
     <string name="maint_retry">फिर कोशिश करें</string>
+    <string name="err_hotspot_network">यह संस्करण मॉडेम और राउटर के लिए है; कार्ड (हॉटस्पॉट) नेटवर्क का समर्थन अगले अपडेट में आएगा</string>
+    <string name="login_custom_user">दूसरा यूज़रनेम (डिफ़ॉल्ट: admin)</string>
+    <string name="cap_site_block">पूरे नेटवर्क पर वेबसाइट ब्लॉक</string>
+    <string name="site_block_unsupported">यह मॉडेम ऐप से साइट ब्लॉक स्वीकार नहीं करता। सूची और राउटर पेज का उपयोग करें।</string>
+    <string name="site_title">साइट और ऐप ब्लॉक</string>
+    <string name="site_mode_router">सक्रिय मोड: राउटर DNS ब्लॉक</string>
+    <string name="site_mode_router_desc">ब्लॉक मॉडेम में ही लिखा जाता है; इसे DNS बनाने वाले हर डिवाइस पर लागू होता है। अपना DNS इस्तेमाल करने वाले इसे बायपास कर सकते हैं।</string>
+    <string name="site_mode_guided">गाइडेड मोड (सूची मात्र)</string>
+    <string name="site_mode_guided_desc">इस मॉडेम का फ़र्मवेयर अभी समर्थित नहीं है। ऐप कुछ ब्लॉक नहीं करता: सूची कॉपी करके मॉडेम के URL फ़िल्टर में जोड़ें।</string>
+    <string name="site_copied">सूची कॉपी हो गई</string>
+    <string name="site_copy">सूची कॉपी करें</string>
+    <string name="site_domain_hint">वेबसाइट (जैसे example.com)</string>
+    <string name="site_block_btn">नेटवर्क से ब्लॉक करें</string>
+    <string name="site_apps">ऐप्स</string>
+    <string name="site_apps_note">हर ऐप के मुख्य डोमेन ब्लॉक होते हैं। स्थिर IP या एन्क्रिप्टेड DNS वाले ऐप चलते रह सकते हैं।</string>
+    <string name="site_custom_list">ब्लॉक की गई साइटें</string>
 </resources>

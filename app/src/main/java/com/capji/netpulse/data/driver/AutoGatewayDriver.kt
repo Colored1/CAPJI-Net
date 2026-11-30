@@ -34,8 +34,9 @@ class AutoGatewayDriver : RouterDriver {
         withContext(Dispatchers.IO) {
             val candidates = listOf(profile.host.trim(), AppGraph.detectGateway().orEmpty()) + DEFAULT_HOSTS
             var firstError: Throwable? = null
+            var anyReachable = false
             for (h in candidates.filter { it.isNotBlank() }.distinct()) {
-                val type = probe(h) ?: continue
+                val type = try { probe(h).also { if (reached) anyReachable = true } } catch (e: HotspotNetwork) { return@withContext Result.failure(UiTextException(UiText(R.string.err_hotspot_network))) } ?: continue
                 Diag.add("auto: $h looks like $type")
                 val d = AppGraph.driverFor(type)
                 val r = d.connect(profile.copy(host = h, type = type), password)
@@ -47,6 +48,7 @@ class AutoGatewayDriver : RouterDriver {
                     return@withContext Result.failure(firstError!!)
                 }
             }
+            if (!anyReachable) return@withContext Result.failure(UiTextException(UiText(R.string.err_unreachable, listOf(profile.host.ifBlank { candidates.firstOrNull { it.isNotBlank() }.orEmpty() }))))
             val scan = ScanOnlyDriver(firstError?.let { (it as? UiTextException)?.text } ?: UiText(R.string.note_auto_unknown))
             val r = scan.connect(profile, password)
             if (r.isSuccess) delegate = scan
@@ -54,9 +56,13 @@ class AutoGatewayDriver : RouterDriver {
         }
 
     /** Recognises the router brand without logging in. */
+    private var reached = false
+
     private fun probe(host: String): RouterType? {
+        reached = false
         val http = HttpSession()
         val root = runCatching { http.get("http://$host/") }.getOrNull() ?: return null
+        reached = true
         val page = (root.body + " " + root.headers.toString()).lowercase()
         runCatching {
             if (http.get("http://$host/api/webserver/SesTokInfo").body.contains("<SesInfo>", true)) return RouterType.HUAWEI_LTE
@@ -72,7 +78,12 @@ class AutoGatewayDriver : RouterDriver {
         val rand = runCatching { http.postForm("http://$host/asp/GetRandCount.asp", emptyMap()) }.getOrNull()
         if (rand != null && rand.code == 200 && rand.body.trim().removePrefix("﻿").let { it.isNotEmpty() && it.length < 80 && !it.contains("<") }) return RouterType.HUAWEI_ONT
         if (page.contains("huawei") || page.contains("hg8") || page.contains("echolife")) return RouterType.HUAWEI_ONT
-        if (page.contains("routeros") || page.contains("mikrotik")) return RouterType.MIKROTIK
+        if (page.contains("routeros") || page.contains("mikrotik")) {
+            // MikroTik Hotspot (voucher / card network) login page, not an admin interface
+            if (page.contains("hotspot") && (page.contains("name=\"username\"") || page.contains("chap"))) throw HotspotNetwork()
+            return RouterType.MIKROTIK
+        }
+        if (page.contains("hotspot") && page.contains("name=\"username\"") && page.contains("name=\"password\"") && page.contains("dst")) throw HotspotNetwork()
         return null
     }
 
@@ -83,7 +94,10 @@ class AutoGatewayDriver : RouterDriver {
     override suspend fun setLimit(mac: String, limit: SpeedLimit?) = delegate?.setLimit(mac, limit) ?: gone()
     override suspend fun setQuota(mac: String, quota: DataQuota?) = delegate?.setQuota(mac, quota) ?: gone()
     override suspend fun pause(mac: String, minutes: Int) = delegate?.pause(mac, minutes) ?: gone()
+    override suspend fun setDomainsBlocked(domains: Set<String>, blocked: Boolean) = delegate?.setDomainsBlocked(domains, blocked) ?: gone()
     override fun disconnect() { delegate?.disconnect(); delegate = null }
+
+    private class HotspotNetwork : Exception("hotspot")
 
     private companion object {
         val DEFAULT_HOSTS = listOf("192.168.1.1", "192.168.0.1", "192.168.8.1", "192.168.100.1", "192.168.10.1", "192.168.2.1", "10.0.0.1", "192.168.88.1")

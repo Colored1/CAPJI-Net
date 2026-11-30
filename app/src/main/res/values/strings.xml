@@ -127,7 +127,7 @@
     <string name="try_demo">Try the demo router (no hardware needed)</string>
     <string name="how_title">How CAPJI Net talks to your router</string>
     <string name="how_body">Your phone only controls what the router itself exposes (REST API / ubus / web session). Android can discover devices on the LAN, but it cannot block or throttle other devices on its own - the router must enforce the rules.</string>
-    <string name="err_wrong_credentials">Wrong username or password</string>
+    <string name="err_wrong_credentials">Wrong password</string>
     <string name="mock_note1">Demo router: every number is simulated (usage runs ~10x faster so quotas fill quickly).</string>
     <string name="mock_note2">On real routers without native quota support, caps are counted by CAPJI Net and only enforced while the app/service runs.</string>
     <string name="mock_note3">Devices with private (randomized) MACs can reappear as new devices and escape MAC-based rules.</string>
@@ -196,7 +196,7 @@
     <string name="note_zte_monitor">ZTE: devices and Wi-Fi bands are read from the router. Blocking isn\'t exposed by a stable page on ZTE firmware - use the router page button, and send Router diagnostics so it can be added for your model.</string>
     <string name="note_scan_only">Showing devices found by scanning your Wi-Fi network. To block devices the app needs the router\'s admin login with a supported brand.</string>
     <string name="note_no_mac">Android hides MAC addresses from apps, so scanned devices may appear by IP address.</string>
-    <string name="err_unreachable">Can\'t reach the router at %1$s. Check that you\'re on its Wi-Fi and the address is right.</string>
+    <string name="err_unreachable">This network doesn\'t exist or the modem is unavailable</string>
     <string name="err_firmware">Unrecognised login page: this firmware isn\'t supported by the %1$s driver. Copy Router diagnostics from Settings and send it so it can be added.</string>
     <string name="err_login_locked">The router locked the login after too many attempts. Wait a few minutes (or reboot the router) and retry.</string>
     <string name="err_router_code">The router answered with error code %1$s</string>
@@ -262,4 +262,20 @@
     <string name="maint_title">Under maintenance</string>
     <string name="maint_default">We are improving CAPJI Net. Please try again in a little while.</string>
     <string name="maint_retry">Try again</string>
+    <string name="err_hotspot_network">This version is for modems and routers; card (hotspot) network support is coming in the next update</string>
+    <string name="login_custom_user">Use a different username (default: admin)</string>
+    <string name="cap_site_block">Network-wide website blocking</string>
+    <string name="site_block_unsupported">This modem can\'t take website blocks from the app. Use the list + router page shown on the blocker screen.</string>
+    <string name="site_title">Block sites &amp; apps</string>
+    <string name="site_mode_router">Active mode: router DNS block</string>
+    <string name="site_mode_router_desc">Blocks are written into the modem itself, so every device that uses it as DNS is affected. Devices using their own DNS / private DNS can bypass it.</string>
+    <string name="site_mode_guided">Guided mode (list only)</string>
+    <string name="site_mode_guided_desc">This modem\'s firmware isn\'t supported for automatic website blocking yet. Nothing is blocked by the app: copy the list and add it in the modem\'s URL filter / parental control page.</string>
+    <string name="site_copied">Domain list copied</string>
+    <string name="site_copy">Copy list</string>
+    <string name="site_domain_hint">Website (e.g. example.com)</string>
+    <string name="site_block_btn">Block from network</string>
+    <string name="site_apps">Apps</string>
+    <string name="site_apps_note">Blocks each app\'s main domains. Apps that use fixed IPs or encrypted DNS may keep working.</string>
+    <string name="site_custom_list">Blocked websites</string>
 </resources>

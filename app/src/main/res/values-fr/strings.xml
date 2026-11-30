@@ -127,7 +127,7 @@
     <string name="try_demo">Essayer le routeur de démo (aucun matériel requis)</string>
     <string name="how_title">Comment CAPJI Net communique avec votre routeur</string>
     <string name="how_body">Votre téléphone ne contrôle que ce que le routeur expose (API REST / ubus / session web). Android peut découvrir les appareils du réseau local mais ne peut pas bloquer ni ralentir d\'autres appareils seul - c\'est le routeur qui applique les règles.</string>
-    <string name="err_wrong_credentials">Nom d\'utilisateur ou mot de passe incorrect</string>
+    <string name="err_wrong_credentials">Mot de passe incorrect</string>
     <string name="mock_note1">Routeur de démo : tous les chiffres sont simulés (l\'usage est ~10x plus rapide pour remplir vite les quotas).</string>
     <string name="mock_note2">Sur les vrais routeurs sans quota natif, les plafonds sont comptés par CAPJI Net et appliqués seulement pendant que l\'app tourne.</string>
     <string name="mock_note3">Les appareils à MAC privée (aléatoire) peuvent réapparaître comme nouveaux et échapper aux règles basées sur la MAC.</string>
@@ -196,7 +196,7 @@
     <string name="note_zte_monitor">ZTE : appareils et bandes lus depuis le routeur. Le blocage n\'a pas de page stable sur ZTE - utilisez le bouton de la page routeur et envoyez le diagnostic pour l\'ajouter.</string>
     <string name="note_scan_only">Appareils trouvés en analysant le réseau Wi-Fi. Pour bloquer, l\'app doit se connecter au routeur (marque prise en charge).</string>
     <string name="note_no_mac">Android masque les adresses MAC : les appareils scannés peuvent apparaître par IP.</string>
-    <string name="err_unreachable">Impossible de joindre le routeur à %1$s. Vérifiez le Wi-Fi et l\'adresse.</string>
+    <string name="err_unreachable">Ce réseau n\'existe pas ou le modem est indisponible</string>
     <string name="err_firmware">Page de connexion inconnue : firmware non pris en charge par le pilote %1$s. Copiez le diagnostic (Réglages) et envoyez-le.</string>
     <string name="err_login_locked">Le routeur a verrouillé la connexion. Attendez quelques minutes (ou redémarrez-le).</string>
     <string name="err_router_code">Le routeur a répondu avec l\'erreur %1$s</string>
@@ -262,4 +262,20 @@
     <string name="maint_title">En maintenance</string>
     <string name="maint_default">Nous améliorons CAPJI Net. Veuillez réessayer dans un instant.</string>
     <string name="maint_retry">Réessayer</string>
+    <string name="err_hotspot_network">Cette version est pour les modems et routeurs ; le support des réseaux à cartes (hotspot) arrive bientôt</string>
+    <string name="login_custom_user">Autre nom d\'utilisateur (par défaut : admin)</string>
+    <string name="cap_site_block">Blocage de sites sur tout le réseau</string>
+    <string name="site_block_unsupported">Ce modem n\'accepte pas le blocage de sites depuis l\'app. Utilisez la liste et la page du routeur.</string>
+    <string name="site_title">Bloquer sites et applis</string>
+    <string name="site_mode_router">Mode actif : blocage DNS du routeur</string>
+    <string name="site_mode_router_desc">Le blocage est écrit dans le modem ; tout appareil qui l\'utilise comme DNS est concerné. Un DNS personnalisé peut le contourner.</string>
+    <string name="site_mode_guided">Mode guidé (liste seulement)</string>
+    <string name="site_mode_guided_desc">Ce firmware n\'est pas encore pris en charge. L\'app ne bloque rien : copiez la liste et ajoutez-la dans le filtre d\'URL du modem.</string>
+    <string name="site_copied">Liste copiée</string>
+    <string name="site_copy">Copier la liste</string>
+    <string name="site_domain_hint">Site (ex : example.com)</string>
+    <string name="site_block_btn">Bloquer du réseau</string>
+    <string name="site_apps">Applications</string>
+    <string name="site_apps_note">Bloque les domaines principaux de chaque appli. Celles qui utilisent des IP fixes ou un DNS chiffré peuvent continuer.</string>
+    <string name="site_custom_list">Sites bloqués</string>
 </resources>

@@ -42,6 +42,9 @@ android {
 dependencies {
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.work)
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("com.squareup.okhttp3:mockwebserver:4.12.0")
+    testImplementation("org.json:json:20240303")
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.messaging) // KTX APIs are part of the main artifact since BoM 32
     implementation(libs.firebase.config)

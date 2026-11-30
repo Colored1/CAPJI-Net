@@ -101,6 +101,7 @@ fun NetPulseRoot() {
             LaunchedEffect(Unit) { AppGraph.toasts.collectLatest { snackbar.showSnackbar(it.resolve(ctx)) } }
 
             val hotspotOpen by AppGraph.hotspotOpen.collectAsStateWithLifecycle()
+            val siteOpen by AppGraph.siteBlockerOpen.collectAsStateWithLifecycle()
             val assistReq by AppGraph.assist.collectAsStateWithLifecycle()
             var tab by rememberSaveable { mutableStateOf(NavTab.HOME) }
             val devicesVm: DevicesViewModel = viewModel()
@@ -109,6 +110,7 @@ fun NetPulseRoot() {
             LaunchedEffect(reqTab) {
                 val r = reqTab ?: return@LaunchedEffect
                 if (r == "HOTSPOT") AppGraph.hotspotOpen.value = true
+                else if (r == "SITES") AppGraph.siteBlockerOpen.value = true
                 else NavTab.entries.firstOrNull { it.name == r }?.let { tab = it }
                 AppGraph.requestedTab.value = null
             }
@@ -118,7 +120,7 @@ fun NetPulseRoot() {
                 snackbarHost = { SnackbarHost(snackbar) },
                 bottomBar = {
                     AnimatedVisibility(
-                        visible = connected != null && !hotspotOpen && assistReq == null,
+                        visible = connected != null && !hotspotOpen && !siteOpen && assistReq == null,
                         enter = slideInVertically(spring(dampingRatio = Spring.DampingRatioLowBouncy, stiffness = Spring.StiffnessLow)) { it } + fadeIn(),
                         exit = slideOutVertically { it } + fadeOut(),
                     ) {
@@ -140,6 +142,10 @@ fun NetPulseRoot() {
             ) { padding ->
                 assistReq?.let { r ->
                     Box(Modifier.padding(padding)) { com.capji.netpulse.ui.screens.RouterAssistScreen(r) { AppGraph.assist.value = null } }
+                    return@Scaffold
+                }
+                if (siteOpen) {
+                    Box(Modifier.padding(padding)) { com.capji.netpulse.ui.screens.SiteBlockerScreen { AppGraph.siteBlockerOpen.value = false } }
                     return@Scaffold
                 }
                 if (hotspotOpen) {

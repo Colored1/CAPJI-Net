@@ -31,7 +31,7 @@ import kotlin.random.Random
 /** Fully simulated router so the whole UI can be tested without hardware. Any non-empty password works. */
 class MockRouterDriver : RouterDriver {
 
-    override val capabilities = setOf(Capability.BLOCK, Capability.SPEED_LIMIT, Capability.QUOTA, Capability.PAUSE)
+    override val capabilities = setOf(Capability.BLOCK, Capability.SPEED_LIMIT, Capability.QUOTA, Capability.PAUSE, Capability.SITE_BLOCK)
 
     private val _events = MutableSharedFlow<UiText>(extraBufferCapacity = 8)
     override val events: Flow<UiText> get() = _events
@@ -41,6 +41,11 @@ class MockRouterDriver : RouterDriver {
     private val baseRate = mutableMapOf<String, Int>()
     private val frac = mutableMapOf<String, Double>()
     private var ticker: Job? = null
+
+    override suspend fun setDomainsBlocked(domains: Set<String>, blocked: Boolean): Result<Unit> {
+        delay(300)
+        return Result.success(Unit)
+    }
 
     override suspend fun connect(profile: RouterProfile, password: String): Result<RouterInfo> {
         delay(1300)

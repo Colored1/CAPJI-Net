@@ -107,14 +107,6 @@ fun LoginScreen(modifier: Modifier = Modifier, vm: LoginViewModel = viewModel())
 
         Stagger(3) {
             GlassCard(Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.router_type), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Spacer(Modifier.height(8.dp))
-                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    RouterType.entries.forEach { t ->
-                        FilterChip(selected = vm.type == t, onClick = { vm.type = t }, label = { Text(stringResource(t.titleRes)) })
-                    }
-                }
-                Spacer(Modifier.height(6.dp))
                 Text(stringResource(R.string.login_creds_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(12.dp))
                 OutlinedTextField(
@@ -129,13 +121,22 @@ fun LoginScreen(modifier: Modifier = Modifier, vm: LoginViewModel = viewModel())
                     modifier = Modifier.fillMaxWidth(),
                 )
                 Spacer(Modifier.height(8.dp))
-                OutlinedTextField(
-                    value = vm.user,
-                    onValueChange = { vm.user = it },
-                    label = { Text(stringResource(R.string.admin_user)) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
+                var customUser by remember { mutableStateOf(vm.user.trim() != "admin") }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    androidx.compose.material3.Switch(checked = customUser, onCheckedChange = { customUser = it; if (!it) vm.user = "admin" })
+                    Spacer(Modifier.width(10.dp))
+                    Text(stringResource(R.string.login_custom_user), style = MaterialTheme.typography.bodyMedium)
+                }
+                if (customUser) {
+                    Spacer(Modifier.height(8.dp))
+                    OutlinedTextField(
+                        value = vm.user,
+                        onValueChange = { vm.user = it },
+                        label = { Text(stringResource(R.string.admin_user)) },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
                 Spacer(Modifier.height(8.dp))
                 OutlinedTextField(
                     value = vm.pass,

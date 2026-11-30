@@ -61,6 +61,7 @@ enum class Capability(@StringRes val labelRes: Int) {
     SPEED_LIMIT(R.string.cap_speed_limit),
     QUOTA(R.string.cap_quota),
     PAUSE(R.string.cap_pause),
+    SITE_BLOCK(R.string.cap_site_block),
 }
 
 enum class RouterType(val shortName: String, @StringRes val titleRes: Int, val implemented: Boolean) {
