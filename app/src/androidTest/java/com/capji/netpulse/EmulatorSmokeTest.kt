@@ -2,21 +2,27 @@ package com.capji.netpulse
 
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.assertExists
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
-import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.UiDevice
+import androidx.test.rule.GrantPermissionRule
 import org.junit.Rule
+import org.junit.rules.RuleChain
 import org.junit.Test
 import java.io.File
 
 /** Runs on a real Android emulator in CI: login screen -> demo router -> tabs -> site & app blocker. Saves screenshots. */
 class EmulatorSmokeTest {
-    @get:Rule val rule = createAndroidComposeRule<MainActivity>()
+    // The app asks for notification permission at launch; that system dialog would pause the activity, so grant it up front.
+    private val perm = GrantPermissionRule.grant(android.Manifest.permission.POST_NOTIFICATIONS)
+    private val compose = createAndroidComposeRule<MainActivity>()
+    @get:Rule val chain: RuleChain = RuleChain.outerRule(perm).around(compose)
+    private val rule get() = compose
 
     private val inst = InstrumentationRegistry.getInstrumentation()
     private val ctx = inst.targetContext
