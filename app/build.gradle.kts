@@ -11,6 +11,7 @@ if (file("google-services.json").exists()) {
 }
 
 android {
+    testOptions { unitTests.isReturnDefaultValues = true }
     namespace = "com.capji.netpulse"
     compileSdk = 35
 

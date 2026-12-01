@@ -282,4 +282,9 @@
     <string name="err_automation_failed">No se pudo aplicar el cambio automáticamente en el módem.</string>
     <string name="err_automation_unverified">El módem aceptó el formulario pero no se pudo confirmar el cambio.</string>
     <string name="note_automation">Las funciones no expuestas por este módem usan automatización de su página de administración, con verificación.</string>
+    <string name="log_title">Registro de estado del módem</string>
+    <string name="log_empty">(sin acciones)</string>
+    <string name="log_copy">Copiar</string>
+    <string name="log_copied">Registro copiado</string>
+    <string name="log_close">Cerrar</string>
 </resources>

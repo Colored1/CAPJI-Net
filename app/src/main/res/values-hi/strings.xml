@@ -282,4 +282,9 @@
     <string name="err_automation_failed">मॉडेम पर बदलाव अपने आप लागू नहीं हो सका।</string>
     <string name="err_automation_unverified">मॉडेम ने फ़ॉर्म लिया पर बदलाव की पुष्टि नहीं हो सकी।</string>
     <string name="note_automation">जो सुविधाएं मॉडेम सीधे नहीं देता, वे उसके एडमिन पेज की ऑटोमेशन से चलती हैं और पुष्टि की जाती है।</string>
+    <string name="log_title">मॉडेम स्थिति लॉग</string>
+    <string name="log_empty">(अभी कोई क्रिया नहीं)</string>
+    <string name="log_copy">कॉपी</string>
+    <string name="log_copied">लॉग कॉपी हुआ</string>
+    <string name="log_close">बंद करें</string>
 </resources>

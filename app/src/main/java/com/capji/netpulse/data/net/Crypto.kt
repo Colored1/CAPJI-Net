@@ -1,6 +1,5 @@
 package com.capji.netpulse.data.net
 
-import android.util.Base64
 import java.math.BigInteger
 import java.security.KeyFactory
 import java.security.MessageDigest
@@ -12,7 +11,7 @@ object Crypto {
 
     fun sha256Hex(s: String) = hex(MessageDigest.getInstance("SHA-256").digest(s.toByteArray()))
     fun md5Hex(s: String) = hex(MessageDigest.getInstance("MD5").digest(s.toByteArray()))
-    fun b64(s: String): String = Base64.encodeToString(s.toByteArray(), Base64.NO_WRAP)
+    fun b64(s: String): String = java.util.Base64.getEncoder().encodeToString(s.toByteArray())
 
     /** RSA / PKCS#1 v1.5 with a public key given as hex modulus + hex exponent. Returns lowercase hex. */
     fun rsaHex(modulusHex: String, exponentHex: String, text: String): String {

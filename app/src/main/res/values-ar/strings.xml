@@ -282,4 +282,9 @@
     <string name="err_automation_failed">تعذّر تنفيذ التغيير على المودم تلقائياً.</string>
     <string name="err_automation_unverified">قبل المودم النموذج لكن لم نستطع تأكيد التغيير. تحقق من صفحة المودم.</string>
     <string name="note_automation">الميزات غير المتاحة مباشرة لهذا المودم تُنفَّذ عبر أتمتة صفحة الإدارة تلقائياً. يتحقق التطبيق من كل تغيير على الراوتر ويخبرك بصدق إن لم ينجح.</string>
+    <string name="log_title">سجل حالة المودم</string>
+    <string name="log_empty">(لا توجد إجراءات بعد)</string>
+    <string name="log_copy">نسخ</string>
+    <string name="log_copied">تم نسخ السجل</string>
+    <string name="log_close">إغلاق</string>
 </resources>

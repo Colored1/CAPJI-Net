@@ -108,6 +108,8 @@ fun RouterScreen(conn: ConnectionState.Connected, onDisconnect: () -> Unit, modi
 
         Stagger(4) { AssistCard(null) }
 
+        Stagger(4) { ModemLogCard(conn) }
+
         Stagger(5) {
             OutlinedButton(onClick = onDisconnect, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.disconnect)) }
         }
@@ -122,5 +124,33 @@ private fun InfoLine(label: String, value: String) {
     ) {
         Text(label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(value, style = MaterialTheme.typography.bodyMedium)
+    }
+}
+
+
+/** "سجل حالة المودم": detected model/firmware + every step and router answer (never passwords). */
+@Composable
+private fun ModemLogCard(conn: ConnectionState.Connected) {
+    var open by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    val clipboard = androidx.compose.ui.platform.LocalClipboardManager.current
+    OutlinedButton(onClick = { open = true }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.log_title)) }
+    if (open) {
+        val text = "model=${conn.info.model}\nfirmware=${conn.info.firmware}\ngateway=${conn.info.gateway}\ndriver=${conn.profile.type}\n" +
+            "features=${conn.info.capabilities.joinToString { it.name }}\n---\n" + com.capji.netpulse.data.net.Diag.dump().ifBlank { stringResource(R.string.log_empty) }
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { open = false },
+            title = { Text(stringResource(R.string.log_title)) },
+            text = {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    Text(text, style = MaterialTheme.typography.bodySmall, fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace)
+                }
+            },
+            confirmButton = {
+                androidx.compose.material3.TextButton(onClick = {
+                    clipboard.setText(androidx.compose.ui.text.AnnotatedString(text)); com.capji.netpulse.AppGraph.toast(com.capji.netpulse.domain.model.UiText(R.string.log_copied))
+                }) { Text(stringResource(R.string.log_copy)) }
+            },
+            dismissButton = { androidx.compose.material3.TextButton(onClick = { open = false }) { Text(stringResource(R.string.log_close)) } },
+        )
     }
 }

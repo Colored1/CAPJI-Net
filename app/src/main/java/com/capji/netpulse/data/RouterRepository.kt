@@ -83,10 +83,11 @@ class RouterRepository(private val driverFor: (RouterType) -> RouterDriver) {
                     capabilities = it.capabilities + setOf(Capability.BLOCK, Capability.SPEED_LIMIT, Capability.SITE_BLOCK),
                     notes = it.notes + UiText(R.string.note_automation),
                 ) else it
+                com.capji.netpulse.data.net.Diag.add("connected: driver=${profile.type} model=${it.model} firmware=${it.firmware} gateway=$host")
                 startNames()
                 _connection.value = ConnectionState.Connected(profile, info)
             }
-            .onFailure { _connection.value = ConnectionState.Failed(
+            .onFailure { com.capji.netpulse.data.net.Diag.add("connect failed: ${(it as? UiTextException)?.text?.id ?: it.message}"); _connection.value = ConnectionState.Failed(
                     (it as? UiTextException)?.text
                         ?: it.message?.takeIf { m -> m.isNotBlank() }?.let { m -> UiText(raw = m) }
                         ?: UiText(R.string.err_connection_failed),

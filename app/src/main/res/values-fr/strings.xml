@@ -282,4 +282,9 @@
     <string name="err_automation_failed">Impossible d\'appliquer le changement automatiquement sur le modem.</string>
     <string name="err_automation_unverified">Le modem a accepté le formulaire mais le changement n\'a pas pu être confirmé.</string>
     <string name="note_automation">Les fonctions non exposées par ce modem passent par l\'automatisation de sa page d\'administration, avec vérification.</string>
+    <string name="log_title">Journal d\'état du modem</string>
+    <string name="log_empty">(aucune action)</string>
+    <string name="log_copy">Copier</string>
+    <string name="log_copied">Journal copié</string>
+    <string name="log_close">Fermer</string>
 </resources>

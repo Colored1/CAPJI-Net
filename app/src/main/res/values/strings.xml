@@ -282,4 +282,9 @@
     <string name="err_automation_failed">Couldn\'t complete the change on the modem automatically.</string>
     <string name="err_automation_unverified">The modem accepted the form but the change could not be confirmed. Check the modem page.</string>
     <string name="note_automation">Features this modem doesn\'t expose directly run through automatic web-admin automation. The app confirms each change on the router and reports honestly if it couldn\'t.</string>
+    <string name="log_title">Modem status log</string>
+    <string name="log_empty">(no actions yet)</string>
+    <string name="log_copy">Copy</string>
+    <string name="log_copied">Log copied</string>
+    <string name="log_close">Close</string>
 </resources>

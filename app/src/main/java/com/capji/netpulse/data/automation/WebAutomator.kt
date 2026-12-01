@@ -83,6 +83,7 @@ object WebAutomator {
 
         suspend fun execute() {
             try {
+                Diag.add("automation: ${task.feature} start on ${creds.host}")
                 web.loadUrl("http://${creds.host}/")
                 waitLoaded()
                 if (loadError) throw UiTextException(UiText(R.string.err_unreachable, listOf(creds.host)))
@@ -93,6 +94,7 @@ object WebAutomator {
                 var step = 0
                 while (!loggedIn && step++ < 6) {
                     val r = agent("login")
+                    Diag.add("automation: login step -> ${r.optString("s")}")
                     if (r.optString("s") == "login") {
                         delay(3000); waitLoaded(); delay(800)
                         if (agent("login").optString("s") == "login") throw UiTextException(UiText(R.string.err_wrong_credentials))
@@ -111,6 +113,7 @@ object WebAutomator {
                     delay(1200)
                     val d = domains[done]
                     val r = agent("step", d, visited)
+                    Diag.add("automation: step ${r.optString("s")} ${r.optString("d")}")
                     when (r.optString("s")) {
                         "nav" -> { visited += r.optString("d"); idle = 0; waitLoaded(); delay(900) }
                         "filled" -> {
@@ -120,6 +123,7 @@ object WebAutomator {
                             delay(2200); waitLoaded()
                             var ok = agent("verify", d).optBoolean("found")
                             if (!ok) { web.reload(); waitLoaded(); delay(1500); ok = agent("verify", d).optBoolean("found") }
+                            Diag.add("automation: saved, verified on router = $ok")
                             if (task.enable && !ok) throw UiTextException(UiText(R.string.err_automation_unverified))
                             if (!task.enable && ok && task.feature != Feature.SPEED_LIMIT) throw UiTextException(UiText(R.string.err_automation_unverified))
                             verified = true; done++
