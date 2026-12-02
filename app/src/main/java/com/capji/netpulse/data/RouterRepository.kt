@@ -114,6 +114,7 @@ class RouterRepository(private val driverFor: (RouterType) -> RouterDriver) {
     }
 
     private fun ipOf(mac: String) = lastDevices[mac]?.ip.orEmpty()
+    private fun hostOf(mac: String) = lastDevices[mac]?.hostname.orEmpty()
 
     private suspend fun automate(task: com.capji.netpulse.data.automation.AutomationTask): Result<Unit> {
         val c = creds ?: return notConnected()
@@ -124,7 +125,8 @@ class RouterRepository(private val driverFor: (RouterType) -> RouterDriver) {
         val d = driver.value ?: return notConnected()
         var r = if (Capability.BLOCK in d.capabilities) d.setBlocked(mac, blocked) else Result.failure(UiTextException(UiText(R.string.err_block_unsupported)))
         if (isUnsupported(r)) {
-            r = automate(com.capji.netpulse.data.automation.AutomationTask(com.capji.netpulse.data.automation.Feature.BLOCK_DEVICE, enable = blocked, mac = mac, ip = ipOf(mac)))
+            com.capji.netpulse.data.net.Diag.add("device triple: hostname=${hostOf(mac).ifBlank { "-" }} ip=${ipOf(mac).ifBlank { "-" }} mac=$mac")
+            r = automate(com.capji.netpulse.data.automation.AutomationTask(com.capji.netpulse.data.automation.Feature.BLOCK_DEVICE, enable = blocked, mac = mac, ip = ipOf(mac), hostname = hostOf(mac)))
             if (r.isSuccess) autoBlocked.value = if (blocked) autoBlocked.value + mac else autoBlocked.value - mac
         }
         if (r.isSuccess) profile()?.let { com.capji.netpulse.work.Bg.cancelTimer(it.id, mac) }
@@ -134,9 +136,18 @@ class RouterRepository(private val driverFor: (RouterType) -> RouterDriver) {
         val d = driver.value ?: return notConnected()
         var r = d.setLimit(mac, limit)
         if (isUnsupported(r)) {
+            val diag = com.capji.netpulse.data.net.Diag
+            diag.add("device triple: hostname=${hostOf(mac).ifBlank { "-" }} ip=${ipOf(mac).ifBlank { "-" }} mac=$mac")
+            if (limit != null && ipOf(mac).isNotBlank()) {
+                // Step A: pin MAC <-> IP so a DHCP renewal can't move the device out from under the QoS rule
+                val b = automate(com.capji.netpulse.data.automation.AutomationTask(com.capji.netpulse.data.automation.Feature.STATIC_BIND, mac = mac, ip = ipOf(mac), hostname = hostOf(mac)))
+                val bid = (b.exceptionOrNull() as? UiTextException)?.text?.id
+                diag.add("static DHCP / IP-MAC binding: " + if (b.isSuccess) "saved and verified" else "not applied (${bid ?: b.exceptionOrNull()?.message})")
+                if (b.isFailure && bid != R.string.err_feature_missing) return b
+            }
             r = automate(
                 com.capji.netpulse.data.automation.AutomationTask(
-                    com.capji.netpulse.data.automation.Feature.SPEED_LIMIT, enable = limit != null, mac = mac, ip = ipOf(mac),
+                    com.capji.netpulse.data.automation.Feature.SPEED_LIMIT, enable = limit != null, mac = mac, ip = ipOf(mac), hostname = hostOf(mac),
                     downKbps = limit?.downKbps ?: 0, upKbps = limit?.upKbps ?: 0,
                 ),
             )

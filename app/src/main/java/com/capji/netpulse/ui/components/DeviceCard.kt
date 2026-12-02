@@ -125,7 +125,7 @@ fun DeviceCard(
                     Text(device.displayName, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text(vendorLabel(device.vendor), style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant, maxLines = 1)
                     Text(
-                        "${device.ip}  ${device.mac}",
+                        listOf(device.hostname.ifBlank { null }, device.ip, device.mac).filterNotNull().joinToString("  "),
                         style = MaterialTheme.typography.labelSmall,
                         fontFamily = FontFamily.Monospace,
                         color = scheme.onSurfaceVariant,

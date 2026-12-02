@@ -60,3 +60,32 @@ class AutomationTest {
         assertEquals("a.com", j.getString("domain")); assertEquals("a.com\nb.com", j.getString("domainsAll"))
     }
 }
+
+class TripleBindingTest {
+    @Test fun bindTaskCarriesHostnameIpMac() {
+        val j = AutomationTask(Feature.STATIC_BIND, mac = "aa-bb-cc-dd-ee-ff", ip = "192.168.1.23", hostname = "Ali's iPhone").toAgentJson()
+        assertEquals("STATIC_BIND", j.getString("feature"))
+        assertEquals("192.168.1.23", j.getString("ip"))
+        assertEquals("AA:BB:CC:DD:EE:FF", j.getString("mac"))
+        assertEquals("Ali-s-iPhone", j.getString("hostname")) // sanitised for router form validation
+    }
+
+    @Test fun bindKeywordsInFourLanguages() {
+        assertTrue(Keywords.score("Static DHCP", Feature.STATIC_BIND) > 0)
+        assertTrue(Keywords.score("IP & MAC Binding", Feature.STATIC_BIND) > 0)
+        assertTrue(Keywords.score("Réservation DHCP", Feature.STATIC_BIND) > 0)
+        assertTrue(Keywords.score("Reserva DHCP", Feature.STATIC_BIND) > 0)
+        assertTrue(Keywords.score("حجز عنوان IP", Feature.STATIC_BIND) > 0)
+    }
+
+    @Test fun macFormats() {
+        assertEquals("AA:BB:CC:DD:EE:FF", Keywords.macUpper("aa-bb-cc-dd-ee-ff"))
+        assertEquals("AA-BB-CC-DD-EE-FF", Keywords.macDash("aa:bb:cc:dd:ee:ff"))
+    }
+
+    @Test fun kbpsMbpsConversion() {
+        assertEquals(2048, Keywords.toFormUnit(2048, mbps = false))
+        assertEquals(2, Keywords.toFormUnit(2048, mbps = true))
+        assertEquals(1, Keywords.toFormUnit(300, mbps = true)) // never 0 (0 would mean "unlimited")
+    }
+}

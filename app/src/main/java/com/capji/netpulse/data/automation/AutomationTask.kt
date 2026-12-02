@@ -3,7 +3,7 @@ package com.capji.netpulse.data.automation
 import org.json.JSONArray
 import org.json.JSONObject
 
-enum class Feature { BLOCK_DEVICE, SPEED_LIMIT, SITE_BLOCK }
+enum class Feature { BLOCK_DEVICE, SPEED_LIMIT, SITE_BLOCK, STATIC_BIND }
 
 /** What the automator must do on the router's web admin. Pure data -> JSON for the page agent. */
 data class AutomationTask(
@@ -11,6 +11,7 @@ data class AutomationTask(
     val enable: Boolean = true,
     val mac: String = "",
     val ip: String = "",
+    val hostname: String = "",
     val downKbps: Int = 0,
     val upKbps: Int = 0,
     val domains: List<String> = emptyList(),
@@ -20,6 +21,7 @@ data class AutomationTask(
         put("enable", enable)
         put("mac", Keywords.macUpper(mac))
         put("ip", ip)
+        put("hostname", hostname.trim().take(30).replace(Regex("[^A-Za-z0-9_.-]"), "-"))
         put("down", downKbps)
         put("up", upKbps)
         put("domain", domain)
@@ -49,6 +51,11 @@ object Keywords {
         "filtre url", "filtrage url", "contrôle parental", "filtre de domaine", "filtro url", "filtro de dominio", "control parental", "filtro de sitios",
         "تصفية url", "فلتر المواقع", "تصفية المواقع", "الرقابة الأبوية", "مراقبة الوالدين", "حظر المواقع", "تصفية النطاق",
     )
+    val BIND = listOf(
+        "static dhcp", "dhcp reservation", "address reservation", "ip & mac binding", "ip and mac binding", "ip mac binding", "ip-mac binding", "arp binding", "static lease", "address binding", "lan ip binding",
+        "réservation dhcp", "liaison ip", "association ip", "reserva dhcp", "enlace ip", "vinculación ip",
+        "حجز عنوان", "حجز dhcp", "ربط ip", "ربط mac", "dhcp ثابت", "عنوان ثابت",
+    )
     val MENU = listOf(
         "advanced", "security", "firewall", "network", "wlan", "wifi", "wireless", "management", "tools", "settings", "parental",
         "avancé", "sécurité", "réseau", "avanzado", "seguridad", "red", "متقدم", "الأمان", "الشبكة", "إعدادات", "الإعدادات",
@@ -61,6 +68,7 @@ object Keywords {
         Feature.BLOCK_DEVICE -> BLOCK
         Feature.SPEED_LIMIT -> SPEED
         Feature.SITE_BLOCK -> SITE
+        Feature.STATIC_BIND -> BIND
     }
 
     /** Sum of the lengths of the feature keywords contained in [text] (0 = unrelated). */
@@ -70,4 +78,8 @@ object Keywords {
     }
 
     fun macUpper(mac: String) = mac.trim().replace('-', ':').uppercase()
+    fun macDash(mac: String) = macUpper(mac).replace(':', '-')
+
+    /** Rates are stored in Kbps; forms labelled Mbps get the value converted (1 Mbps = 1000 Kbps, minimum 1). */
+    fun toFormUnit(kbps: Int, mbps: Boolean): Int = if (mbps) maxOf(1, Math.round(kbps / 1000.0).toInt()) else kbps
 }
