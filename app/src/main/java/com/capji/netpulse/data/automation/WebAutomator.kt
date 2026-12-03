@@ -180,6 +180,9 @@ ins.forEach(function(e){var a=attrs(e);
  if(/down|dl_|_dl|downstream|download/.test(a))da.push(e);
  if(/(^|[^a-z])up($|[^a-z])|upstream|upload|ul_|_ul/.test(a)&&!/update/.test(a))ua.push(e);
  if(/url|domain|website|site|host|keyword|web/.test(a)&&!/mac/.test(a))dom.push(e);});
+/* MAC typed as 6 boxes of 2 characters: recognised by shape, because their names are often just "m1".."m6" */
+var segAll=ins.filter(function(e){return e.maxLength===2&&e.tagName==='INPUT'});
+if(segAll.length>=6&&!ma.some(function(e){return e.maxLength===2})){segAll.slice(0,6).slice().reverse().forEach(function(e){ma.unshift(e)})}
 var na=ins.filter(function(e){var a=attrs(e);return /host|name|desc|comment|remark|label|alias/.test(a)&&!/mac|(^|[^a-z])ip|url|domain|user|pass/.test(a)});
 function unit(e){var t='';try{t=(e.parentNode?e.parentNode.innerText:'')+' '+(e.closest&&e.closest('tr')?e.closest('tr').innerText:'')}catch(x){}t=t.toLowerCase();return(/mbps|mb\/s|mbit/.test(t)&&!/kbps|kb\/s|kbit/.test(t))?1000:1}
 function conv(e,kbps){var u=unit(e);return String(u===1?kbps:Math.max(1,Math.round(kbps/u)))}
